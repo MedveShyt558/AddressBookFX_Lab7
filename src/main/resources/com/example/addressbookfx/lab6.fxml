@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.addressbookfx.Lab6Controller"
+            prefWidth="900" prefHeight="340">
+
+    <top>
+        <MenuBar>
+            <menus>
+                <Menu text="Файл">
+                    <MenuItem text="Очистити" onAction="#onReset"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Вихід" onAction="#onExit"/>
+                </Menu>
+                <Menu text="Довідка">
+                    <MenuItem text="Про програму" onAction="#onAbout"/>
+                </Menu>
+            </menus>
+        </MenuBar>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="14">
+
+                <VBox spacing="8" prefWidth="210">
+                    <Label text="CheckBox"/>
+                    <Label text="Властивості людино-машинного інтерфейсу:" wrapText="true"/>
+                    <CheckBox fx:id="cbAgree" text="Погодженість"/>
+                    <CheckBox fx:id="cbFriendly" text="Дружність"/>
+                    <CheckBox fx:id="cbFlex" text="Гнучкість"/>
+                    <CheckBox fx:id="cbHard" text="Складність"/>
+                </VBox>
+
+                <VBox spacing="8" prefWidth="210">
+                    <Label text="ChoiceBox"/>
+                    <Label text="Файл sample.fxml відповідає за логіку програми." wrapText="true"/>
+                    <ChoiceBox fx:id="choiceBox"/>
+                    <Button text="Відповідь" onAction="#onCheckChoice"/>
+                </VBox>
+
+                <VBox spacing="8" prefWidth="210">
+                    <Label text="ComboBox"/>
+                    <Label text="Панель, яка складається з п'яти частин, яких..." wrapText="true"/>
+                    <ComboBox fx:id="comboBox"/>
+                    <Button text="Відповідь" onAction="#onCheckCombo"/>
+                </VBox>
+
+                <VBox spacing="8" prefWidth="210">
+                    <Label text="RadioButton"/>
+                    <Label text="У якому меню Scene Builder можна знайти загальні налаштування компонентів?" wrapText="true"/>
+                    <VBox spacing="6">
+                        <RadioButton fx:id="rbProperties" text="Properties"/>
+                        <RadioButton fx:id="rbLayout" text="Layout"/>
+                        <RadioButton fx:id="rbCode" text="Code"/>
+                        <RadioButton fx:id="rbControls" text="Controls"/>
+                    </VBox>
+                </VBox>
+
+            </HBox>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Перевірити все" onAction="#onCheckAll"/>
+                <Button text="Очистити" onAction="#onReset"/>
+                <Label fx:id="resultLabel" text=""/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="scoreLabel" text="Правильних відповідей: 0/4"/>
+            </HBox>
+        </VBox>
+    </center>
+
+</BorderPane>

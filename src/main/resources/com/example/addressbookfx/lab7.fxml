@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.MediaView?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.2-ea"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.addressbookfx.Lab7Controller"
+            prefWidth="980" prefHeight="560">
+
+    <top>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="14" alignment="CENTER_LEFT">
+
+                <VBox spacing="6">
+                    <Label text="DatePicker"/>
+                    <DatePicker fx:id="datePicker" onAction="#onPickDate"/>
+                    <Label fx:id="dateLabel" text="Дата не вибрана"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="ColorPicker"/>
+                    <ColorPicker fx:id="colorPicker" onAction="#onPickColor"/>
+                    <Label text="Колір змінює фон панелі нижче"/>
+                </VBox>
+
+                <VBox spacing="6">
+                    <Label text="Slider"/>
+                    <Slider fx:id="sizeSlider" min="12" max="36" value="18"
+                            showTickLabels="true" showTickMarks="true"
+                            majorTickUnit="6" minorTickCount="5" blockIncrement="1"/>
+                    <Label fx:id="sizeLabel" text="Розмір тексту: 18"/>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <VBox spacing="6" alignment="CENTER_RIGHT">
+                    <Label text="FileChooser + MediaView"/>
+                    <Button text="Вибрати відео/аудіо файл" onAction="#onChooseMedia"/>
+                    <Label fx:id="fileLabel" text="Файл не вибрано"/>
+                </VBox>
+
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <StackPane fx:id="colorPane" prefHeight="300">
+                <MediaView fx:id="mediaView" fitWidth="900" fitHeight="320" preserveRatio="true"/>
+            </StackPane>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Play" onAction="#onPlay"/>
+                <Button text="Pause" onAction="#onPause"/>
+                <Button text="Stop" onAction="#onStop"/>
+
+                <Label text="Гучність"/>
+                <Slider fx:id="volumeSlider" min="0" max="100" value="50" prefWidth="200"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Label text="Позиція"/>
+                <Slider fx:id="progressSlider" min="0" max="100" value="0" prefWidth="260"/>
+            </HBox>
+
+            <Label fx:id="statusLabel" text="Статус: готово"/>
+        </VBox>
+    </center>
+
+</BorderPane>

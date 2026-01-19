@@ -26,5 +26,11 @@
         <Button fx:id="changeBtn"
                 text="Змінити зображення"
                 onAction="#onChangeImage"/>
+
+        <Button text="Lab 6"
+                onAction="#onOpenLab6"/>
+
+        <Button text="Lab 7"
+                onAction="#onOpenLab7"/>
     </children>
 </VBox>
